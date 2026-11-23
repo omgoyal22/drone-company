@@ -22,7 +22,7 @@ import {
 export default function SolutionsView({ onOpenDemo }) {
   useEffect(() => {
     // Set page title and meta description per specification
-    document.title = "Delivery Robots for Hotels, Gated Communities and Offices — RESCO";
+    document.title = "Delivery Robots for Hotels, Gated Communities and Offices. RESCO";
     
     let metaDesc = document.querySelector('meta[name="description"]');
     if (!metaDesc) {
@@ -147,7 +147,7 @@ export default function SolutionsView({ onOpenDemo }) {
             <span className="section-label">Hospitality</span>
             <h2 className="section-title">Hotels</h2>
             <p className="section-subtitle">
-              Room service and guest requests arrive unevenly and rarely when the floor is quiet. Each one costs a return walk, a lift wait and a staff member off the floor. RESCO takes the walk, not the judgement — the order is still made by your people.
+              Room service and guest requests arrive unevenly and rarely when the floor is quiet. Each one costs a return walk, a lift wait and a staff member off the floor. RESCO takes the walk, not the judgement; the order is still made by your people.
             </p>
           </div>
 
@@ -205,7 +205,7 @@ export default function SolutionsView({ onOpenDemo }) {
             <span className="section-label">Residential towers</span>
             <h2 className="section-title">Gated communities</h2>
             <p className="section-subtitle">
-              Parcels, food and courier returns land at the gate at every hour, and each one ends with somebody walking a lift and a corridor, or a stranger sent to a resident’s door. RESCO runs the inside leg — from the lobby or security desk to the flat door, within the tower. The delivery agent stops at the gate. The resident gets a phone call and opens the cabin.
+              Parcels, food and courier returns land at the gate at every hour, and each one ends with somebody walking a lift and a corridor, or a stranger sent to a resident’s door. RESCO runs the inside leg, from the lobby or security desk to the flat door, within the tower. The delivery agent stops at the gate. The resident gets a phone call and opens the cabin.
             </p>
           </div>
 

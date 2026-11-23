@@ -21,7 +21,7 @@ export default function RobotsView({ onOpenDemo }) {
 
   useEffect(() => {
     // Set page title and meta description covering both models
-    document.title = "RESCO Delivery Robots — M6 & M5 Specifications and How They Work";
+    document.title = "RESCO Delivery Robots. M6 & M5 Specifications and How They Work";
     
     let metaDesc = document.querySelector('meta[name="description"]');
     if (!metaDesc) {
@@ -66,7 +66,7 @@ export default function RobotsView({ onOpenDemo }) {
     { label: "Dimensions", value: "550 × 550 × 1000 mm" },
     { label: "Weight", value: "65 kg" },
     { label: "Rated load", value: "15 kg" },
-    { label: "Cabins", value: "Two — 335 × 300 × 180 mm and 335 × 300 × 250 mm" },
+    { label: "Cabins", value: "Two: 335 × 300 × 180 mm and 335 × 300 × 250 mm" },
     { label: "Screen", value: "21.5 inch, 1920 × 1080" },
     { label: "Navigation", value: "SLAM" },
     { label: "Operating system", value: "Android / ROS" },
@@ -376,7 +376,7 @@ export default function RobotsView({ onOpenDemo }) {
                 To move between floors it needs a small module fitted inside the lift control system, which lets it call the lift over the network and tells it which floor the car is on and when the doors are open.
               </p>
               <p className="lifts-body">
-                The work is done by your own lift maintenance contractor, with their approval, and we handle the coordination. If your lifts cannot take a module, the robot still works — but only on the floor it is standing on. We establish this at the survey, before anything is promised.
+                The work is done by your own lift maintenance contractor, with their approval, and we handle the coordination. If your lifts cannot take a module, the robot still works, but only on the floor it is standing on. We establish this at the survey, before anything is promised.
               </p>
             </div>
             <div className="lifts-callout-card">
@@ -488,7 +488,7 @@ export default function RobotsView({ onOpenDemo }) {
               <div className="running-items-list">
                 <div className="running-item">
                   <h4 className="running-item-title">Delivery audit</h4>
-                  <p className="running-item-desc">A record of every trip — time, route, floor and whether the handover completed.</p>
+                  <p className="running-item-desc">A record of every trip: time, route, floor and whether the handover completed.</p>
                 </div>
                 <div className="running-item">
                   <h4 className="running-item-title">Floor visibility</h4>

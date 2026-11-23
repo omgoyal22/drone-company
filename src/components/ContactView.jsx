@@ -17,7 +17,7 @@ import DemoForm from './DemoForm';
 export default function ContactView() {
   useEffect(() => {
     // Set page title and meta description per specification
-    document.title = "Book a Demo — RESCO Delivery Robots";
+    document.title = "Book a Demo. RESCO Delivery Robots";
     
     let metaDesc = document.querySelector('meta[name="description"]');
     if (!metaDesc) {
@@ -62,7 +62,7 @@ export default function ContactView() {
   const faqs = [
     {
       q: "Does it need a lift?",
-      a: "For more than one floor, yes — and the lift needs a small interface module fitted by your own lift contractor. On a single floor it works without one."
+      a: "For more than one floor, yes, and the lift needs a small interface module fitted by your own lift contractor. On a single floor it works without one."
     },
     {
       q: "What happens if the corridor is blocked?",
@@ -114,10 +114,19 @@ export default function ContactView() {
     }
   ];
 
-  // Task 24: Submit brochure request to shlok@rescotech.com
+  // Task 24: Submit brochure request to shlok@rescotech.com & trigger automatic download
   const handleBrochureSubmit = async (e) => {
     e.preventDefault();
     setBrochureSubmitting(true);
+
+    // Trigger immediate brochure download
+    const link = document.createElement('a');
+    link.href = '/resco-brochure.pdf';
+    link.download = 'RESCO-Brochure.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
     try {
       await fetch("https://formsubmit.co/ajax/shlok@rescotech.com", {
         method: "POST",
@@ -171,7 +180,7 @@ export default function ContactView() {
     }
   };
 
-  const whatsappUrl = "https://wa.me/912224306494?text=" + encodeURIComponent("Hi RESCO team, I would like to inquire about an on-site demonstration and survey for our property.");
+  const whatsappUrl = "https://wa.me/918108156892?text=" + encodeURIComponent("Hi RESCO team, I would like to inquire about an on-site demonstration and survey for our property.");
 
   return (
     <div className="contact-page-view">
@@ -184,7 +193,7 @@ export default function ContactView() {
             <span className="section-label">On-site demonstration &amp; survey</span>
             <h1 className="hero-headline">See it in your own building.</h1>
             <p className="hero-subheadline">
-              Tell us about the property and we will come back with what the robot can do there — and what it cannot.
+              Tell us about the property and we will come back with what the robot can do there, and what it cannot.
             </p>
           </div>
         </div>
@@ -215,7 +224,7 @@ export default function ContactView() {
               <span className="next-step-num">1</span>
               <h3 className="next-step-title">Initial call</h3>
               <p className="next-step-desc">
-                We call to understand the building — lifts, floors, and the trips you want covered.
+                We call to understand the building: lifts, floors, and the trips you want covered.
               </p>
             </div>
 
@@ -258,7 +267,10 @@ export default function ContactView() {
               {brochureSubmitted ? (
                 <div className="brochure-success">
                   <CheckCircle2 size={24} className="brochure-check" />
-                  <p>Thanks — we&apos;ll email you the brochure shortly.</p>
+                  <p>Thanks. Your brochure is downloading now.</p>
+                  <p className="brochure-subtext" style={{ fontSize: 13, marginTop: 8, color: 'var(--c-text-muted)' }}>
+                    If your download did not start automatically, <a href="/resco-brochure.pdf" download="RESCO-Brochure.pdf" style={{ color: 'var(--c-orange)', textDecoration: 'underline' }}>click here to download</a>.
+                  </p>
                 </div>
               ) : (
                 <form onSubmit={handleBrochureSubmit} className="brochure-form">
@@ -332,9 +344,6 @@ export default function ContactView() {
                 >
                   Talk about partnering
                 </button>
-                <span className="partner-note">
-                  Channel agreements with direct Mumbai factory support and spare parts provisioning.
-                </span>
               </div>
             </div>
           </div>
@@ -350,13 +359,15 @@ export default function ContactView() {
             <div className="details-header section-header text-center">
               <span className="section-label">Headquarters</span>
               <h2 className="section-title">Direct contact</h2>
-              <p className="details-address-text">
-                PDR Videotronics (India) Private Limited, 99 Old Prabhadevi Road, Mumbai 400 025 · +91 22 2430 6494 · +91 86910 00897 · info@rescotech.com
-              </p>
+              <div className="details-address-block">
+                <p>PDR Videotronics (India) Private Limited, 99 Old Prabhadevi Road, Mumbai 400 025</p>
+                <p><a href="tel:+918108156892">+91 81081 56892</a></p>
+                <p><a href="mailto:info@rescotech.com">info@rescotech.com</a></p>
+              </div>
             </div>
 
             <div className="details-actions-row">
-              <a href="tel:+912224306494" className="btn btn-outline btn-lg" id="contactCallBtn">
+              <a href="tel:+918108156892" className="btn btn-outline btn-lg" id="contactCallBtn">
                 <Phone size={18} /> Call now
               </a>
               <a href={whatsappUrl} className="btn btn-whatsapp btn-lg" target="_blank" rel="noopener noreferrer" id="contactWhatsappBtn">
@@ -410,31 +421,33 @@ export default function ContactView() {
         </div>
       </section>
 
-      {/* Partner Modal */}
+      {/* Partner Modal — Standardized to match DemoModal backdrop & popup styles */}
       {isPartnerModalOpen && (
-        <div className="modal-backdrop" onClick={() => setIsPartnerModalOpen(false)}>
-          <div className="modal-dialog partner-dialog" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header">
-              <div>
-                <span className="section-label">Channel Cooperation</span>
-                <h3 className="modal-title">Partner &amp; reseller enquiry</h3>
-              </div>
-              <button 
-                type="button" 
-                className="modal-close-btn" 
-                onClick={() => setIsPartnerModalOpen(false)}
-                aria-label="Close dialog"
-              >
-                <X size={22} />
-              </button>
+        <div className="modal-overlay" onClick={() => setIsPartnerModalOpen(false)} role="dialog" aria-modal="true">
+          <div className="modal-card modal-card-wide" onClick={(e) => e.stopPropagation()}>
+            <button 
+              type="button" 
+              className="modal-close-btn" 
+              onClick={() => setIsPartnerModalOpen(false)}
+              aria-label="Close dialog"
+            >
+              <X size={20} />
+            </button>
+
+            <div className="modal-header-block text-center" style={{ marginBottom: 24 }}>
+              <span className="section-label">Channel Cooperation</span>
+              <h3 className="modal-title" style={{ fontSize: 26, marginBottom: 8 }}>Partner &amp; reseller enquiry</h3>
+              <p className="modal-desc" style={{ maxWidth: 540, margin: '0 auto' }}>
+                We work with facility management companies, hospitality suppliers and system integrators across India.
+              </p>
             </div>
 
             <div className="modal-body">
               {partnerSubmitted ? (
-                <div className="partner-submitted-box">
-                  <CheckCircle2 size={48} className="partner-check" />
-                  <h4>Partner request submitted</h4>
-                  <p>
+                <div className="partner-submitted-box text-center" style={{ padding: '24px 0' }}>
+                  <CheckCircle2 size={48} className="partner-check" style={{ color: 'var(--c-orange)', margin: '0 auto 16px' }} />
+                  <h4 style={{ fontSize: 20, marginBottom: 8 }}>Partner request submitted</h4>
+                  <p style={{ maxWidth: 460, margin: '0 auto 20px', color: 'var(--c-text-muted)' }}>
                     Thank you, <strong>{partnerData.name}</strong>. Our channel distribution team will review your market details for <strong>{partnerData.company}</strong> and contact you directly.
                   </p>
                   <button 
@@ -519,10 +532,11 @@ export default function ContactView() {
                     />
                   </div>
 
-                  <div className="modal-actions">
+                  <div className="modal-actions" style={{ marginTop: 24 }}>
                     <button 
                       type="submit" 
                       className="btn btn-primary btn-lg"
+                      style={{ width: '100%' }}
                       disabled={partnerSubmitting}
                     >
                       {partnerSubmitting ? 'Submitting...' : 'Submit partner enquiry'}

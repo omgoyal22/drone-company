@@ -1,4 +1,5 @@
 import React from 'react';
+import RescoLogo from './RescoLogo';
 
 export default function Footer({ setActivePage }) {
   const handleNav = (page) => {
@@ -8,9 +9,9 @@ export default function Footer({ setActivePage }) {
   return (
     <footer className="site-footer">
       <div className="container">
-        {/* Line 1 */}
-        <div className="footer-top-line">
-          RESCO — autonomous indoor delivery robots for hotels and residential buildings.
+        {/* Top Logo */}
+        <div className="footer-top-logo" style={{ marginBottom: 32 }}>
+          <RescoLogo theme="dark" height={28} />
         </div>
 
         {/* Columns */}
@@ -70,7 +71,7 @@ export default function Footer({ setActivePage }) {
             <div className="footer-contact-block">
               <strong>PDR Videotronics (India) Private Limited</strong>
               99 Old Prabhadevi Road, Mumbai 400 025<br />
-              Phone: <a href="tel:+912224306494" className="footer-link">+91 22 2430 6494</a><br />
+              Phone: <a href="tel:+918108156892" className="footer-link">+91 81081 56892</a><br />
               Email: <a href="mailto:info@rescotech.com" className="footer-link">info@rescotech.com</a>
             </div>
           </div>

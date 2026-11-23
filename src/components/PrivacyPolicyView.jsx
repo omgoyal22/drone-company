@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 
 export default function PrivacyPolicyView() {
   useEffect(() => {
-    document.title = "Privacy Policy — RESCO Delivery Robots";
+    document.title = "Privacy Policy. RESCO Delivery Robots";
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
@@ -71,8 +71,8 @@ export default function PrivacyPolicyView() {
             <div className="legal-contact-card">
               <strong>PDR Videotronics (India) Private Limited</strong><br />
               99 Old Prabhadevi Road, Mumbai 400 025<br />
-              Email: <a href="mailto:shlok@rescotech.com" className="legal-link">shlok@rescotech.com</a> / <a href="mailto:info@rescotech.com" className="legal-link">info@rescotech.com</a><br />
-              Phone: +91 22 2430 6494
+              Email: <a href="mailto:info@rescotech.com" className="legal-link">info@rescotech.com</a><br />
+              Phone: +91 81081 56892
             </div>
           </div>
         </div>

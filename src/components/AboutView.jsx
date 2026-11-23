@@ -18,7 +18,7 @@ import {
 export default function AboutView({ onNavigateContact, onOpenDemo }) {
   useEffect(() => {
     // Set page title and meta description per specification
-    document.title = "About RESCO — Service Robotics by PDR Videotronics, Mumbai";
+    document.title = "About RESCO. Service Robotics by PDR Videotronics, Mumbai";
     
     let metaDesc = document.querySelector('meta[name="description"]');
     if (!metaDesc) {
@@ -76,7 +76,7 @@ export default function AboutView({ onNavigateContact, onOpenDemo }) {
                 <span className="identity-tag">Operating entity</span>
                 <h3 className="identity-company">PDR Videotronics (India) Private Limited</h3>
                 <p className="identity-desc">
-                  Deployment, lift coordination and 24/7 support for RESCO robots.
+                  Deployment, lift coordination and support for RESCO robots.
                 </p>
               </div>
               <div className="about-metrics-strip">
@@ -89,8 +89,8 @@ export default function AboutView({ onNavigateContact, onOpenDemo }) {
                   <span className="metric-label">Survey to live handover</span>
                 </div>
                 <div className="metric-box">
-                  <span className="metric-num">24 / 7</span>
-                  <span className="metric-label">Remote diagnostic support</span>
+                  <span className="metric-num">Direct</span>
+                  <span className="metric-label">Support &amp; site engineers</span>
                 </div>
               </div>
             </div>
@@ -99,19 +99,15 @@ export default function AboutView({ onNavigateContact, onOpenDemo }) {
       </section>
 
       {/* ===================================================================
-          Section 2 — Why we are doing this
+          Section 2 — Why we are doing this (Large pull-quote)
           =================================================================== */}
       <section className="about-purpose-section alt-bg" id="why-we-are-doing-this">
         <div className="container">
-          <div className="section-header text-center">
-            <h2 className="section-title">Why we are doing this</h2>
-          </div>
-
-          <div className="purpose-card">
-            <div className="purpose-quote-mark">&ldquo;</div>
-            <p className="purpose-body">
-              Every day, dozens of delivery riders walk into buildings, through lifts and corridors, to people&apos;s front doors. Each one is a stranger inside. And the parcel still waits while a rider searches for the right flat or rushes to his next order. Our robot stops riders at the gate and takes the delivery to the door itself, so strangers stay out and deliveries arrive on time.
-            </p>
+          <div className="about-pullquote-container text-center">
+            <span className="section-label" style={{ display: 'block', marginBottom: 20 }}>Why we are doing this</span>
+            <blockquote className="about-pullquote">
+              &ldquo;Every day, dozens of delivery riders walk into buildings, through lifts and corridors, to people&apos;s front doors. Each one is a stranger inside. And the parcel still waits while a rider searches for the right flat or rushes to his next order. Our robot stops riders at the gate and takes the delivery to the door itself, so strangers stay out and deliveries arrive on time.&rdquo;
+            </blockquote>
           </div>
         </div>
       </section>
@@ -148,18 +144,28 @@ export default function AboutView({ onNavigateContact, onOpenDemo }) {
       </section>
 
       {/* ===================================================================
-          Section 4 — Support
+          Section 4 — Support after handover
           =================================================================== */}
       <section className="about-support-section alt-bg" id="support">
         <div className="container">
           <div className="section-header text-center">
-            <h2 className="section-title">Support</h2>
+            <h2 className="section-title">Support after handover</h2>
+            <p className="section-subtitle" style={{ marginTop: 8 }}>Once the robot is running, we stay with it.</p>
           </div>
 
-          <div className="support-card-clean">
-            <p className="support-primary-body">
-              Remote monitoring runs around the clock, and faults that a robot can see itself — a wrong floor, an unexpected stop, a blocked route — raise themselves rather than waiting for somebody to notice. When a site visit is needed, we send people.
-            </p>
+          <div className="support-points-grid">
+            <div className="support-point-item">
+              <h3 className="support-point-title">Faults report themselves</h3>
+              <p className="support-point-text">
+                If a robot stops unexpectedly, reaches the wrong floor or finds its route blocked, it alerts us on its own. Nobody at the property has to spot it first.
+              </p>
+            </div>
+            <div className="support-point-item">
+              <h3 className="support-point-title">Engineers when needed</h3>
+              <p className="support-point-text">
+                If something can&apos;t be fixed remotely, we send an engineer to your building.
+              </p>
+            </div>
           </div>
         </div>
       </section>

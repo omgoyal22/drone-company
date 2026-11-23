@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 
 export default function TermsView() {
   useEffect(() => {
-    document.title = "Terms & Conditions — RESCO Delivery Robots";
+    document.title = "Terms & Conditions. RESCO Delivery Robots";
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
@@ -52,7 +52,7 @@ export default function TermsView() {
 
             <h2>5. Intellectual Property</h2>
             <p>
-              All trademarks, product names, logos, machine designs, software interfaces, and photographic media appearing on rescotech.com are the property of PDR Videotronics (India) Private Limited.
+              All trademarks, product names, logos, software interfaces, and photographic media appearing on rescotech.com are the property of PDR Videotronics (India) Private Limited.
             </p>
 
             <h2>6. Governing Law</h2>
@@ -67,7 +67,8 @@ export default function TermsView() {
             <div className="legal-contact-card">
               <strong>PDR Videotronics (India) Private Limited</strong><br />
               99 Old Prabhadevi Road, Mumbai 400 025<br />
-              Email: <a href="mailto:shlok@rescotech.com" className="legal-link">shlok@rescotech.com</a> / <a href="mailto:info@rescotech.com" className="legal-link">info@rescotech.com</a>
+              Email: <a href="mailto:info@rescotech.com" className="legal-link">info@rescotech.com</a><br />
+              Phone: +91 81081 56892
             </div>
           </div>
         </div>

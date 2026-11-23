@@ -7,7 +7,7 @@ export default function PlaceholderView({ pageId, onBackHome, onOpenDemo }) {
     robots: {
       title: "The Robots",
       slug: "/robots",
-      purpose: "The machine in detail — how it works, specification, building suitability",
+      purpose: "The machine in detail: how it works, specification, building suitability",
       badge: "Fleet Engineering & Specs"
     },
     solutions: {

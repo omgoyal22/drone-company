@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RESCO — Home Hero Photo Options for Client Selection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F5F3EF;
+      --card-bg: #FFFFFF;
+      --border: #D8D4CC;
+      --text: #1C1C1C;
+      --muted: #6B6760;
+      --orange: #D9531A;
+      --orange-hover: #BF4411;
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 40px 20px 80px;
+    }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .brand-badge {
+      display: inline-block;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: 'Barlow', sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto 24px;
+    }
+    .zip-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card-bg);
+      padding: 10px 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--orange-hover);
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--text);
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      margin-top: 36px;
+    }
+    .option-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+    .option-header {
+      padding: 24px 32px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .option-title-group h2 {
+      font-family: 'Barlow', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .status-tag {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+    .status-active {
+      background: #DCFCE7;
+      color: #166534;
+      border: 1px solid #86EFAC;
+    }
+    .status-option {
+      background: #F1F5F9;
+      color: #475569;
+      border: 1px solid #CBD5E1;
+    }
+    .option-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Live Hero Mockup Preview */
+    .mockup-container {
+      padding: 32px;
+      background: #ECEAE6;
+      border-bottom: 1px solid var(--border);
+    }
+    .mockup-browser {
+      background: #FAF9F6;
+      border: 1px solid #D0CCC4;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .mockup-browser-bar {
+      background: #E5E1D8;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #D0CCC4;
+    }
+    .circle { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .c-red { background: #FF5F56; }
+    .c-yellow { background: #FFBD2E; }
+    .c-green { background: #27C93F; }
+    .url-bar {
+      margin-left: 12px;
+      background: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      color: #777;
+      font-family: monospace;
+      flex-grow: 1;
+      max-width: 320px;
+    }
+
+    .hero-mockup-inner {
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .mockup-left {
+      max-width: 480px;
+    }
+    .mockup-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+    .mockup-headline {
+      font-family: 'Barlow', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #1C1C1C;
+      margin-bottom: 14px;
+    }
+    .mockup-body {
+      font-size: 14px;
+      color: #4A4A4A;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .mockup-buttons {
+      display: flex;
+      gap: 12px;
+    }
+    .mockup-visual {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #D8D4CC;
+      background: #000;
+      aspect-ratio: 16 / 9;
+    }
+    .mockup-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .mockup-stat {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      background: rgba(28, 28, 28, 0.9);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      backdrop-filter: blur(4px);
+    }
+    .stat-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--orange);
+      border-radius: 50%;
+    }
+
+    .option-details {
+      padding: 24px 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      background: #FFFFFF;
+    }
+    .detail-item h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .detail-item p {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    @media (max-width: 900px) {
+      .hero-mockup-inner { grid-template-columns: 1fr; padding: 24px; }
+      .option-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <span class="brand-badge">PDR Videotronics · Mumbai</span>
+    <h1>RESCO Home Hero Photo Options</h1>
+    <p class="subtitle">
+      Three tailored photographic options prepared for the homepage hero section. Review how each option sits inside the live layout, inspect the full-resolution images, and download the assets.
+    </p>
+    <div class="zip-bar">
+      <span>📦 Package containing all 3 full-res images:</span>
+      <a href="resco-hero-options.zip" download class="btn btn-primary">Download All (ZIP)</a>
+    </div>
+  </header>
+
+  <div class="options-grid">
+
+    <!-- Option 1 -->
+    <div class="option-card" id="option-1">
+      <div class="option-header">
+        <div class="option-title-group">
+          <h2>Option 1: M6 Hotel Corridor in Motion <span class="status-tag status-active">Currently Active</span></h2>
+          <p class="option-desc">Shows the single-cabin RESCO M6 navigating a warm, carpeted Indian luxury hotel corridor toward guest rooms.</p>
+        </div>
+        <a href="Option-1-M6-Hotel-Corridor.jpg" download="RESCO-Option-1-M6-Hotel-Corridor.jpg" class="btn btn-outline">
+          ⬇ Download Image (1376×768)
+        </a>
+      </div>
+
+      <!-- Live Mockup -->
+      <div class="mockup-container">
+        <div class="mockup-browser">
+          <div class="mockup-browser-bar">
+            <span class="circle c-red"></span>
+            <span class="circle c-yellow"></span>
+            <span class="circle c-green"></span>
+            <span class="url-bar">https://rescotech.com</span>
+          </div>
+          <div class="hero-mockup-inner">
+            <div class="mockup-left">
+              <div class="mockup-tag">Autonomous indoor delivery</div>
+              <h3 class="mockup-headline">The trip to the door, <span style="color:var(--orange)">made without you.</span></h3>
+              <p class="mockup-body">RESCO is an autonomous indoor delivery robot. Staff load it and enter a room number. It calls the lift, drives to the door and telephones the room when it arrives.</p>
+              <div class="mockup-buttons">
+                <span class="btn btn-primary">Book a demo</span>
+                <span class="btn btn-outline">See how it works</span>
+              </div>
+            </div>
+            <div class="mockup-visual">
+              <img src="Option-1-M6-Hotel-Corridor.jpg" alt="Option 1: RESCO M6 Hotel Corridor">
+              <div class="mockup-stat">
+                <span class="stat-dot"></span>
+                <div>
+                  <div style="font-weight:600">On delivery</div>
+                  <div style="font-size:11px;color:#aaa">Calling the lift</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="option-details">
+        <div class="detail-item">
+          <h4>Environment</h4>
+          <p>Indian Luxury Hotel Corridor</p>
+        </div>
+        <div class="detail-item">
+          <h4>Robot Model</h4>
+          <p>RESCO M6 (Single Cabin)</p>
+        </div>
+        <div class="detail-item">
+          <h4>Core Narrative</h4>
+          <p>Real-world hospitality in action; proves carpet handling & autonomous corridor driving</p>
+        </div>
+        <div class="detail-item">
+          <h4>Best Suited For</h4>
+          <p>Hospitality focus & realistic operational context</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Option 2 -->
+    <div class="option-card" id="option-2">
+      <div class="option-header">
+        <div class="option-title-group">
+          <h2>Option 2: Fleet Studio Portrait (Both Robots) <span class="status-tag status-option">Alternative</span></h2>
+          <p class="option-desc">Studio shot of both the RESCO M6 and RESCO M5 together side-by-side at accurate relative scale (950 mm vs 1000 mm).</p>
+        </div>
+        <a href="Option-2-Fleet-Both-Robots.jpg" download="RESCO-Option-2-Fleet-Both-Robots.jpg" class="btn btn-outline">
+          ⬇ Download Image (1600×900)
+        </a>
+      </div>
+
+      <!-- Live Mockup -->
+      <div class="mockup-container">
+        <div class="mockup-browser">
+          <div class="mockup-browser-bar">
+            <span class="circle c-red"></span>
+            <span class="circle c-yellow"></span>
+            <span class="circle c-green"></span>
+            <span class="url-bar">https://rescotech.com</span>
+          </div>
+          <div class="hero-mockup-inner">
+            <div class="mockup-left">
+              <div class="mockup-tag">Autonomous indoor delivery</div>
+              <h3 class="mockup-headline">The trip to the door, <span style="color:var(--orange)">made without you.</span></h3>
+              <p class="mockup-body">RESCO is an autonomous indoor delivery robot. Staff load it and enter a room number. It calls the lift, drives to the door and telephones the room when it arrives.</p>
+              <div class="mockup-buttons">
+                <span class="btn btn-primary">Book a demo</span>
+                <span class="btn btn-outline">See how it works</span>
+              </div>
+            </div>
+            <div class="mockup-visual">
+              <img src="Option-2-Fleet-Both-Robots.jpg" alt="Option 2: Both Robots Fleet Studio">
+              <div class="mockup-stat">
+                <span class="stat-dot"></span>
+                <div>
+                  <div style="font-weight:600">On delivery</div>
+                  <div style="font-size:11px;color:#aaa">Calling the lift</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="option-details">
+        <div class="detail-item">
+          <h4>Environment</h4>
+          <p>Clean Architectural Studio</p>
+        </div>
+        <div class="detail-item">
+          <h4>Robot Model</h4>
+          <p>Both RESCO M6 &amp; RESCO M5</p>
+        </div>
+        <div class="detail-item">
+          <h4>Core Narrative</h4>
+          <p>Shows full fleet options immediately (compact 1-cabin vs high-capacity 2-cabin with screen)</p>
+        </div>
+        <div class="detail-item">
+          <h4>Best Suited For</h4>
+          <p>Product hardware credibility & fleet variety across both hotels and residential towers</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Option 3 -->
+    <div class="option-card" id="option-3">
+      <div class="option-header">
+        <div class="option-title-group">
+          <h2>Option 3: M6 Arrival at Guest Door with Open Cabin <span class="status-tag status-option">Alternative</span></h2>
+          <p class="option-desc">Shows the moment of destination arrival: the robot stopped at the guest door with its cabin illuminated, ready for handover.</p>
+        </div>
+        <a href="Option-3-M6-Hotel-Room-Door.jpg" download="RESCO-Option-3-M6-Hotel-Room-Door.jpg" class="btn btn-outline">
+          ⬇ Download Image (1376×768)
+        </a>
+      </div>
+
+      <!-- Live Mockup -->
+      <div class="mockup-container">
+        <div class="mockup-browser">
+          <div class="mockup-browser-bar">
+            <span class="circle c-red"></span>
+            <span class="circle c-yellow"></span>
+            <span class="circle c-green"></span>
+            <span class="url-bar">https://rescotech.com</span>
+          </div>
+          <div class="hero-mockup-inner">
+            <div class="mockup-left">
+              <div class="mockup-tag">Autonomous indoor delivery</div>
+              <h3 class="mockup-headline">The trip to the door, <span style="color:var(--orange)">made without you.</span></h3>
+              <p class="mockup-body">RESCO is an autonomous indoor delivery robot. Staff load it and enter a room number. It calls the lift, drives to the door and telephones the room when it arrives.</p>
+              <div class="mockup-buttons">
+                <span class="btn btn-primary">Book a demo</span>
+                <span class="btn btn-outline">See how it works</span>
+              </div>
+            </div>
+            <div class="mockup-visual">
+              <img src="Option-3-M6-Hotel-Room-Door.jpg" alt="Option 3: M6 at Hotel Room Door">
+              <div class="mockup-stat">
+                <span class="stat-dot"></span>
+                <div>
+                  <div style="font-weight:600">Arrived</div>
+                  <div style="font-size:11px;color:#aaa">Ready for pickup</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="option-details">
+        <div class="detail-item">
+          <h4>Environment</h4>
+          <p>Hotel Guest Room Entrance</p>
+        </div>
+        <div class="detail-item">
+          <h4>Robot Model</h4>
+          <p>RESCO M6 (Destination Arrival)</p>
+        </div>
+        <div class="detail-item">
+          <h4>Core Narrative</h4>
+          <p>Directly answers "The trip to the door, made without you"; visualizes the end of the trip and cargo compartment</p>
+        </div>
+        <div class="detail-item">
+          <h4>Best Suited For</h4>
+          <p>Highlighting the contact-free delivery experience and cabin mechanism</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

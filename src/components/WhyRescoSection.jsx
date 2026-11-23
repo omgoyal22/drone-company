@@ -19,7 +19,7 @@ export default function WhyRescoSection() {
       num: "03",
       icon: <ShieldCheck size={22} />,
       title: "Support that answers",
-      desc: "Round-the-clock remote monitoring, and engineers who can visit your site when needed."
+      desc: "Engineers who can visit your site when needed."
     }
   ];
 

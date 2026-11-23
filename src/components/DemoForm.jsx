@@ -258,7 +258,7 @@ export default function DemoForm({ isModal = false, onClose = null }) {
         </div>
 
         <div className="form-group">
-          <label className="form-label" htmlFor="dfRooms">Rooms or flats — a range is fine *</label>
+          <label className="form-label" htmlFor="dfRooms">Rooms or flats (a range is fine) *</label>
           <input 
             type="text" 
             id="dfRooms" 

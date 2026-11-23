@@ -33,7 +33,7 @@ export default function RescoLogo({
     >
       <img 
         src={logoSrc} 
-        alt="RESCO — Engineering Intelligence" 
+        alt="RESCO. Engineering Intelligence" 
         style={{ height, width: 'auto', display: 'block', objectFit: 'contain' }}
         className="resco-logo-img"
       />

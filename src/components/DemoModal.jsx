@@ -16,7 +16,7 @@ export default function DemoModal({ isOpen, onClose }) {
           <span className="section-label">On-site demonstration &amp; survey</span>
           <h3 className="modal-title" style={{ fontSize: 26, marginBottom: 8 }}>Book a demo</h3>
           <p className="modal-desc" style={{ maxWidth: 540, margin: '0 auto' }}>
-            Tell us about the property and we will come back with what the robot can do there — and what it cannot.
+            Tell us about the property and we will come back with what the robot can do there, and what it cannot.
           </p>
         </div>
 
