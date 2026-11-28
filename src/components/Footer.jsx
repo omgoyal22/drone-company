@@ -11,7 +11,7 @@ export default function Footer({ setActivePage }) {
       <div className="container">
         {/* Top Logo */}
         <div className="footer-top-logo" style={{ marginBottom: 32 }}>
-          <RescoLogo theme="dark" height={28} />
+          <RescoLogo theme="light" height={28} />
         </div>
 
         {/* Columns */}

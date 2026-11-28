@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import DemoModal from './components/DemoModal';
 import MobileActionBar from './components/MobileActionBar';
+import FloatingWhatsApp from './components/FloatingWhatsApp';
 
 import HeroSection from './components/HeroSection';
 import BrandStatementSection from './components/BrandStatementSection';
@@ -225,6 +226,9 @@ export default function App() {
 
       {/* Fixed bottom bar on phones with WhatsApp + Book Demo */}
       <MobileActionBar onOpenDemo={handleOpenDemo} />
+
+      {/* Floating WhatsApp button on desktop/laptop */}
+      <FloatingWhatsApp />
 
       {/* Interactive Demo & Site Survey Modal */}
       <DemoModal 

@@ -43,6 +43,15 @@ export default function ContactView() {
   const [isPartnerModalOpen, setIsPartnerModalOpen] = useState(false);
   const [partnerSubmitted, setPartnerSubmitted] = useState(false);
   const [partnerSubmitting, setPartnerSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (isPartnerModalOpen) {
+      document.body.classList.add('modal-open');
+    } else {
+      document.body.classList.remove('modal-open');
+    }
+    return () => document.body.classList.remove('modal-open');
+  }, [isPartnerModalOpen]);
   const [partnerData, setPartnerData] = useState({
     name: '',
     company: '',
