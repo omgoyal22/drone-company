@@ -3238,105 +3238,289 @@ body:has(.modal-overlay) .floating-whatsapp-container {
   background: var(--bg-page);
 }
 
-.about-hero {
-  padding-top: 64px;
-  padding-bottom: 72px;
+/* Section 1: Split Hero */
+.about-hero-split {
+  padding-top: 54px;
+  padding-bottom: 54px;
   background: var(--bg-page);
 }
 
-.about-hero-content {
-  max-width: 820px;
-  margin: 0 auto 40px auto;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.about-hero-content .hero-headline {
-  text-align: center;
-  margin-bottom: 16px;
-}
-
-.about-hero-content .hero-subheadline {
-  max-width: 700px;
-  text-align: center;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.about-hero-card {
-  background: var(--bg-white);
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  padding: 38px 42px;
-  box-shadow: var(--shadow-sm);
-  max-width: 1040px;
-  margin: 0 auto;
-}
-
-.about-hero-grid {
+.about-hero-split-grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
+  grid-template-columns: 1.15fr 0.85fr;
   gap: 48px;
   align-items: center;
 }
 
-.about-identity-block {
+.about-hero-content-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-split-headline {
+  text-align: left;
+  margin-top: 10px;
+  margin-bottom: 16px;
+  font-size: 42px;
+  line-height: 1.15;
+}
+
+.about-split-subheadline {
+  text-align: left;
+  font-size: 16.5px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+.about-operating-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 26px 28px;
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.identity-tag {
+.about-operating-card .identity-tag {
   font-family: var(--font-body);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--resco-orange);
 }
 
-.identity-company {
+.about-operating-card .identity-company {
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: 21px;
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1.25;
 }
 
-.identity-desc {
+.about-operating-card .identity-desc {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.about-hero-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.about-hero-visual-col {
+  width: 100%;
+}
+
+.about-hero-frame {
+  position: relative;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #E2DFD9;
+  aspect-ratio: 16 / 9;
+  box-shadow: var(--shadow-md);
+}
+
+.about-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-hero-badge {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  background: rgba(28, 28, 28, 0.9);
+  color: #FFFFFF;
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  z-index: 2;
+}
+
+.about-badge-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--resco-orange);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.about-badge-title {
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+
+.about-badge-sub {
+  font-size: 11px;
+  color: #B0ADA6;
+  line-height: 1.2;
+}
+
+/* Section 1b: 50-Year Heritage Band */
+.about-heritage-band {
+  background: var(--resco-black);
+  color: #FFFFFF;
+  padding: 44px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.heritage-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+.heritage-item {
+  border-left: 2px solid var(--resco-orange);
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.heritage-num {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.heritage-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.heritage-desc {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: #A09D96;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Process Pipeline Grid */
+.process-pipeline-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 36px;
+}
+
+.pipeline-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 32px 26px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--t), box-shadow var(--t), transform var(--t);
+}
+
+.pipeline-card:hover {
+  border-color: #A09D96;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.pipeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.pipeline-num {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--resco-orange);
+}
+
+.pipeline-icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-sm);
+  background: var(--resco-orange-tint);
+  border: 1px solid rgba(217, 83, 26, 0.25);
+  color: var(--resco-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pipeline-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.pipeline-subtitle {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--resco-orange);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.pipeline-body {
   font-family: var(--font-body);
   font-size: 14.5px;
   color: var(--text-secondary);
-  line-height: 1.65;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  flex-grow: 1;
 }
 
-.about-metrics-strip {
+.pipeline-deliverable {
+  margin-top: auto;
+  padding: 10px 12px;
+  background: rgba(22, 163, 74, 0.07);
+  border: 1px solid rgba(22, 163, 74, 0.22);
+  border-radius: var(--r-sm);
   display: flex;
-  flex-direction: column;
-  gap: 16px;
-  border-left: 2px solid var(--border);
-  padding-left: 36px;
-}
-
-.metric-box {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.metric-num {
-  font-family: var(--font-display);
-  font-size: 21px;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.metric-label {
-  font-family: var(--font-body);
+  align-items: flex-start;
+  gap: 8px;
   font-size: 12.5px;
-  color: var(--text-muted);
+  color: #166534;
+  line-height: 1.45;
+}
+
+.deliverable-icon {
+  flex-shrink: 0;
+  color: #16A34A;
+  margin-top: 1px;
+}
+
+.deliverable-text strong {
+  font-weight: 700;
 }
 
 /* Section 2: Why we are doing this */
@@ -3677,6 +3861,10 @@ body:has(.modal-overlay) .floating-whatsapp-container {
 
 /* Responsive adjustments for Page 4 */
 @media (max-width: 991px) {
+  .about-hero-split-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
   .about-hero-grid,
   .support-split-card {
     grid-template-columns: 1fr;
@@ -3690,6 +3878,11 @@ body:has(.modal-overlay) .floating-whatsapp-container {
     flex-direction: row;
     justify-content: space-between;
   }
+  .heritage-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .process-pipeline-grid,
   .process-cards-grid {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -3700,12 +3893,38 @@ body:has(.modal-overlay) .floating-whatsapp-container {
   }
 }
 
+@media (max-width: 768px) {
+  .about-split-headline {
+    font-size: 32px;
+  }
+  .support-points-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .about-hero-actions {
+    flex-direction: column;
+  }
+  .about-hero-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
 @media (max-width: 576px) {
   .about-hero-card,
   .purpose-card,
   .support-split-card,
-  .location-card {
-    padding: 30px 20px;
+  .location-card,
+  .about-operating-card {
+    padding: 24px 18px;
+  }
+  .heritage-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .about-pullquote {
+    font-size: 20px;
+    line-height: 1.5;
   }
   .purpose-body {
     font-size: 18px;

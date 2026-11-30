@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About RESCO — Service Robotics by PDR Videotronics, Mumbai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,500;0,600;0,700;0,800;1,500;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #F5F3EF;
+      --bg-white: #FFFFFF;
+      --bg-alt: #ECEAE4;
+      --border: #D8D4CC;
+      --border-dark: #333333;
+      --text-primary: #1C1C1C;
+      --text-secondary: #5A5752;
+      --text-muted: #827E77;
+      --resco-orange: #D9531A;
+      --resco-orange-hover: #BF4411;
+      --resco-orange-tint: rgba(217, 83, 26, 0.08);
+      --resco-black: #1C1C1C;
+      --font-display: 'Barlow', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --r-sm: 4px;
+      --r-md: 6px;
+      --r-lg: 10px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+      --shadow-lg: 0 10px 30px rgba(0,0,0,0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top banner bar */
+    .preview-alert-bar {
+      background: #1C1C1C;
+      color: #E2DFD9;
+      padding: 12px 20px;
+      font-size: 13.5px;
+      text-align: center;
+      border-bottom: 2px solid var(--resco-orange);
+    }
+    .preview-alert-bar strong {
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      letter-spacing: 0.04em;
+    }
+    .preview-alert-bar span {
+      color: var(--resco-orange);
+      font-weight: 700;
+    }
+
+    /* Header / Navbar */
+    .navbar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo-img {
+      height: 38px;
+      width: auto;
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-link {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--resco-orange); }
+    .nav-link.active {
+      color: var(--resco-orange);
+      position: relative;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--resco-orange);
+      border-radius: 2px;
+    }
+    .nav-cta-btn {
+      background: var(--resco-orange);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: var(--r-sm);
+      text-decoration: none;
+      transition: background 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .nav-cta-btn:hover { background: var(--resco-orange-hover); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: var(--r-sm);
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--resco-orange);
+      color: #FFFFFF;
+      border-color: var(--resco-orange);
+    }
+    .btn-primary:hover {
+      background: var(--resco-orange-hover);
+      border-color: var(--resco-orange-hover);
+    }
+    .btn-secondary {
+      background: var(--bg-white);
+      color: var(--text-primary);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover {
+      background: #EFECE6;
+      border-color: #B0ADA6;
+    }
+
+    /* Section Labels */
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--resco-orange);
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    /* ===================================================================
+       Section 1: Split Hero
+       =================================================================== */
+    .about-hero-split {
+      padding: 64px 0 54px;
+      background: var(--bg-page);
+    }
+    .about-hero-split-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .about-split-headline {
+      font-family: var(--font-display);
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-top: 10px;
+      margin-bottom: 16px;
+    }
+    .about-split-headline span {
+      color: var(--resco-orange);
+    }
+    .about-split-subheadline {
+      font-size: 17px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 26px;
+    }
+    .about-operating-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .about-operating-card .identity-tag {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--resco-orange);
+    }
+    .about-operating-card .identity-company {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+    .about-operating-card .identity-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .about-hero-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .about-hero-frame {
+      position: relative;
+      border-radius: var(--r-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #E2DFD9;
+      aspect-ratio: 16 / 9;
+      box-shadow: var(--shadow-md);
+    }
+    .about-hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .about-hero-badge {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: rgba(28, 28, 28, 0.92);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: var(--r-sm);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      z-index: 2;
+    }
+    .about-badge-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--resco-orange);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--resco-orange);
+      flex-shrink: 0;
+    }
+    .about-badge-title {
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+    .about-badge-sub {
+      font-size: 11px;
+      color: #B0ADA6;
+      line-height: 1.2;
+    }
+
+    /* ===================================================================
+       Section 1b: 50-Year Heritage Band
+       =================================================================== */
+    .about-heritage-band {
+      background: var(--resco-black);
+      color: #FFFFFF;
+      padding: 44px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .heritage-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+    .heritage-item {
+      border-left: 2px solid var(--resco-orange);
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+    }
+    .heritage-num {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .heritage-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .heritage-desc {
+      font-size: 13px;
+      color: #A09D96;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* ===================================================================
+       Section 2: Why we are doing this (Pull-Quote)
+       =================================================================== */
+    .about-purpose-section {
+      padding: 64px 0;
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .about-pullquote-container {
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .about-pullquote {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* ===================================================================
+       Section 3: How we work (Connected 3-Step Process Pipeline)
+       =================================================================== */
+    .about-process-section {
+      padding: 72px 0;
+      background: var(--bg-page);
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-top: 4px;
+    }
+    .section-subtitle {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin: 8px auto 0;
+    }
+    .process-pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .pipeline-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+    }
+    .pipeline-card:hover {
+      border-color: #A09D96;
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .pipeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .pipeline-num {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--resco-orange);
+    }
+    .pipeline-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--r-sm);
+      background: var(--resco-orange-tint);
+      border: 1px solid rgba(217, 83, 26, 0.25);
+      color: var(--resco-orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+    .pipeline-title {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    .pipeline-subtitle {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--resco-orange);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .pipeline-body {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 22px;
+      flex-grow: 1;
+    }
+    .pipeline-deliverable {
+      margin-top: auto;
+      padding: 10px 12px;
+      background: rgba(22, 163, 74, 0.07);
+      border: 1px solid rgba(22, 163, 74, 0.22);
+      border-radius: var(--r-sm);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      color: #166534;
+      line-height: 1.45;
+    }
+    .pipeline-deliverable svg {
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .pipeline-deliverable strong {
+      font-weight: 700;
+    }
+
+    /* ===================================================================
+       Section 4: Support after handover
+       =================================================================== */
+    .about-support-section {
+      padding: 68px 0;
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .support-points-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      max-width: 920px;
+      margin: 32px auto 0;
+    }
+    .support-point-item {
+      background: transparent;
+      padding: 0;
+    }
+    .support-point-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .support-point-text {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ===================================================================
+       Section 5: Where we are (Headquarters & Tech Center)
+       =================================================================== */
+    .about-location-section {
+      padding: 72px 0 84px;
+      background: var(--bg-page);
+    }
+    .location-card {
+      max-width: 920px;
+      margin: 32px auto 0;
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .location-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .location-icon-wrapper {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--r-sm);
+      background: var(--resco-orange-tint);
+      color: var(--resco-orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .location-company-name {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    .location-address {
+      font-size: 15px;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+    .location-subtext {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ===================================================================
+       Footer
+       =================================================================== */
+    footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 54px 0 32px;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .footer-logo {
+      height: 34px;
+      width: auto;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .footer-meta {
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 380px;
+    }
+    .footer-contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    .footer-contact-items a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-contact-items a:hover {
+      color: var(--resco-orange);
+    }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 991px) {
+      .about-hero-split-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .heritage-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .process-pipeline-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .location-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .about-split-headline { font-size: 32px; }
+      .support-points-grid { grid-template-columns: 1fr; gap: 24px; }
+      .about-hero-actions { flex-direction: column; }
+      .about-hero-actions .btn { width: 100%; text-align: center; }
+    }
+    @media (max-width: 576px) {
+      .heritage-grid { grid-template-columns: 1fr; gap: 20px; }
+      .about-pullquote { font-size: 20px; }
+      .location-info { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top preview status banner -->
+  <div class="preview-alert-bar">
+    <strong>RESCO DESIGN UPDATE:</strong> Enhanced About Page Layout &bull; <span>Split Hero + 50-Year Heritage Ribbon + Process Deliverables</span>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="nav-logo-group">
+        <img src="../public/images/resco-logo-transparent.png" alt="RESCO" class="nav-logo-img">
+      </a>
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link">Home</a></li>
+        <li><a href="#" class="nav-link">The Robots</a></li>
+        <li><a href="#" class="nav-link">Solutions</a></li>
+        <li><a href="#" class="nav-link active">About</a></li>
+        <li><a href="#" class="nav-link">Contact</a></li>
+      </ul>
+      <div>
+        <button class="nav-cta-btn">Book a demo</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================
+       Section 1 — Split Hero: Narrative & Visual Anchor
+       =================================================================== -->
+  <section class="about-hero-split">
+    <div class="container">
+      <div class="about-hero-split-grid">
+        
+        <!-- Left: Narrative & Entity Details -->
+        <div class="about-hero-content-col">
+          <span class="section-label">PDR Videotronics · Mumbai</span>
+          <h1 class="about-split-headline">
+            Robots that have to work on a <span>Tuesday afternoon.</span>
+          </h1>
+          <p class="about-split-subheadline">
+            RESCO is the service robotics brand of PDR Videotronics (India) Private Limited, a Mumbai engineering company supplying Indian industry since 1974.
+          </p>
+
+          <div class="about-operating-card">
+            <span class="identity-tag">Operating Entity</span>
+            <h3 class="identity-company">PDR Videotronics (India) Private Limited</h3>
+            <p class="identity-desc">
+              Deployment, lift coordination, mapping, commissioning and long-term support for RESCO robots across India.
+            </p>
+            <div class="about-hero-actions">
+              <button class="btn btn-primary">Book a demo</button>
+              <a href="#where-we-are" class="btn btn-secondary">Visit our Tech Center</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Visual Anchor Frame -->
+        <div class="about-hero-visual-col">
+          <div class="about-hero-frame">
+            <img 
+              src="../public/images/both-robots.jpg" 
+              alt="RESCO M6 and RESCO M5 delivery robots engineered and supported by PDR Videotronics, Mumbai" 
+              class="about-hero-img"
+            >
+            <div class="about-hero-badge">
+              <div class="about-badge-dot"></div>
+              <div>
+                <div class="about-badge-title">Central Spares &amp; Engineering Depot</div>
+                <div class="about-badge-sub">99 Old Prabhadevi Road, Mumbai 400 025</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       Section 1b — 50-Year PDR Heritage Band
+       =================================================================== -->
+  <section class="about-heritage-band">
+    <div class="container">
+      <div class="heritage-grid">
+        <div class="heritage-item">
+          <span class="heritage-num">1974</span>
+          <h4 class="heritage-title">50+ Years Legacy</h4>
+          <p class="heritage-desc">Five decades supplying Indian heavy industry, precision electronics and automation systems.</p>
+        </div>
+        <div class="heritage-item">
+          <span class="heritage-num">Mumbai</span>
+          <h4 class="heritage-title">Central Depot &amp; Spares</h4>
+          <p class="heritage-desc">Prabhadevi facility with local hardware inventory, replacement components and named technicians.</p>
+        </div>
+        <div class="heritage-item">
+          <span class="heritage-num">In-House</span>
+          <h4 class="heritage-title">Lift &amp; Route Integration</h4>
+          <p class="heritage-desc">Direct interface coordination with your licensed elevator contractor (Otis, Schindler, Kone, etc.).</p>
+        </div>
+        <div class="heritage-item">
+          <span class="heritage-num">Direct</span>
+          <h4 class="heritage-title">Site Engineers</h4>
+          <p class="heritage-desc">Automated telemetry alerts and field engineers who visit your property when needed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       Section 2 — Why we are doing this (Pull-Quote)
+       =================================================================== -->
+  <section class="about-purpose-section">
+    <div class="container">
+      <div class="about-pullquote-container">
+        <span class="section-label" style="margin-bottom: 20px;">Why we are doing this</span>
+        <blockquote class="about-pullquote">
+          &ldquo;Every day, dozens of delivery riders walk into buildings, through lifts and corridors, to people&apos;s front doors. Each one is a stranger inside. And the parcel still waits while a rider searches for the right flat or rushes to his next order. Our robot stops riders at the gate and takes the delivery to the door itself, so strangers stay out and deliveries arrive on time.&rdquo;
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       Section 3 — How we work: Connected 3-Step Process Pipeline
+       =================================================================== -->
+  <section class="about-process-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">How we work</span>
+        <h2 class="section-title">From survey to live handover</h2>
+        <p class="section-subtitle">
+          Every deployment follows a structured engineering procedure with concrete deliverables at each milestone.
+        </p>
+      </div>
+
+      <div class="process-pipeline-grid">
+        <!-- Step 1 -->
+        <div class="pipeline-card">
+          <div class="pipeline-header">
+            <span class="pipeline-num">01</span>
+            <div class="pipeline-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+            </div>
+          </div>
+          <h3 class="pipeline-title">Survey</h3>
+          <span class="pipeline-subtitle">Pre-installation assessment</span>
+          <p class="pipeline-body">
+            We walk the route floor by floor, agree the charging position, test the network along the way, and complete a lift pre-inspection with your contractor.
+          </p>
+          <div class="pipeline-deliverable">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <span class="deliverable-text">
+              <strong>Deliverable:</strong> Written statement of covered floors &amp; quotation
+            </span>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="pipeline-card">
+          <div class="pipeline-header">
+            <span class="pipeline-num">02</span>
+            <div class="pipeline-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+            </div>
+          </div>
+          <h3 class="pipeline-title">Install and commission</h3>
+          <span class="pipeline-subtitle">Mapping and integration</span>
+          <p class="pipeline-body">
+            The charging dock is fitted, the robot is driven through every operating floor to build its map, the lift module is commissioned, and the live route is tested.
+          </p>
+          <div class="pipeline-deliverable">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <span class="deliverable-text">
+              <strong>Deliverable:</strong> Mapped corridor point clouds &amp; certified lift module
+            </span>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="pipeline-card">
+          <div class="pipeline-header">
+            <span class="pipeline-num">03</span>
+            <div class="pipeline-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+          </div>
+          <h3 class="pipeline-title">Handover</h3>
+          <span class="pipeline-subtitle">Operational readiness</span>
+          <p class="pipeline-body">
+            Acceptance testing, hands-on training for the people who will load it, and a named support contact assigned for your property.
+          </p>
+          <div class="pipeline-deliverable">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <span class="deliverable-text">
+              <strong>Deliverable:</strong> Staff operational training &amp; dedicated SLA contact
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       Section 4 — Support after handover
+       =================================================================== -->
+  <section class="about-support-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Post-deployment</span>
+        <h2 class="section-title">Support after handover</h2>
+        <p class="section-subtitle">Once the robot is running, we stay with it.</p>
+      </div>
+
+      <div class="support-points-grid">
+        <div class="support-point-item">
+          <h3 class="support-point-title">Faults report themselves</h3>
+          <p class="support-point-text">
+            If a robot stops unexpectedly, reaches the wrong floor or finds its route blocked, it alerts us on its own. Nobody at the property has to spot it first.
+          </p>
+        </div>
+        <div class="support-point-item">
+          <h3 class="support-point-title">Engineers when needed</h3>
+          <p class="support-point-text">
+            If something can't be fixed remotely, we send an engineer to your building.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       Section 5 — Where we are (Headquarters & Tech Center)
+       =================================================================== -->
+  <section class="about-location-section" id="where-we-are">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Headquarters &amp; Tech Center</span>
+        <h2 class="section-title">Where we are</h2>
+      </div>
+
+      <div class="location-card">
+        <div class="location-info">
+          <div class="location-icon-wrapper">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          </div>
+          <div class="location-text-group">
+            <h3 class="location-company-name">PDR Videotronics (India) Private Limited</h3>
+            <p class="location-address">99 Old Prabhadevi Road, Mumbai 400 025.</p>
+            <p class="location-subtext">
+              Central spare parts provisioning depot, fleet engineering lab &amp; client demonstration facility.
+            </p>
+          </div>
+        </div>
+
+        <div class="location-actions">
+          <button class="btn btn-primary">Book a demo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <img src="../public/images/resco-logo-transparent.png" alt="RESCO" class="footer-logo">
+          <p class="footer-meta">
+            Service robotics for hotels and gated residential towers across India. Engineered and supported by PDR Videotronics (India) Private Limited.
+          </p>
+        </div>
+        <div class="footer-contact-items">
+          <div>Direct line: <a href="tel:+918108156892">+91 81081 56892</a></div>
+          <div>Inquiries: <a href="mailto:info@rescotech.com">info@rescotech.com</a></div>
+          <div>Depot: 99 Old Prabhadevi Road, Mumbai 400 025</div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 PDR Videotronics (India) Private Limited. All rights reserved.</div>
+        <div>Mumbai &bull; Bengaluru &bull; Delhi NCR</div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
