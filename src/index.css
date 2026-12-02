@@ -3240,8 +3240,8 @@ body:has(.modal-overlay) .floating-whatsapp-container {
 
 /* Section 1: Split Hero */
 .about-hero-split {
-  padding-top: 54px;
-  padding-bottom: 54px;
+  padding-top: 60px;
+  padding-bottom: 60px;
   background: var(--bg-page);
 }
 
@@ -3255,6 +3255,7 @@ body:has(.modal-overlay) .floating-whatsapp-container {
 .about-hero-content-col {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
 }
 
 .about-split-headline {
@@ -3274,6 +3275,7 @@ body:has(.modal-overlay) .floating-whatsapp-container {
 }
 
 .about-operating-card {
+  width: 100%;
   background: var(--bg-white);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
@@ -3325,7 +3327,7 @@ body:has(.modal-overlay) .floating-whatsapp-container {
   overflow: hidden;
   border: 1px solid var(--border);
   background: #E2DFD9;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
   box-shadow: var(--shadow-md);
 }
 
@@ -3535,14 +3537,22 @@ body:has(.modal-overlay) .floating-whatsapp-container {
 }
 
 .about-pullquote-container {
-  max-width: 860px;
+  max-width: 820px;
   margin: 0 auto;
   text-align: center;
 }
 
+.about-quote-accent {
+  width: 48px;
+  height: 3px;
+  background: var(--resco-orange);
+  border-radius: 2px;
+  margin: 0 auto 24px;
+}
+
 .about-pullquote {
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: 25px;
   font-weight: 500;
   color: var(--text-primary);
   line-height: 1.55;
@@ -3550,7 +3560,7 @@ body:has(.modal-overlay) .floating-whatsapp-container {
   padding: 0;
   border: none;
   background: transparent;
-  font-style: italic;
+  font-style: normal;
 }
 
 .support-points-grid {
@@ -3853,6 +3863,35 @@ body:has(.modal-overlay) .floating-whatsapp-container {
   color: var(--text-muted);
 }
 
+.location-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.location-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: color var(--t);
+}
+
+.location-contact-link:hover {
+  color: var(--resco-orange);
+}
+
+.location-contact-link svg {
+  color: var(--resco-orange);
+}
+
 .location-actions {
   display: flex;
   gap: 14px;
@@ -3914,6 +3953,8 @@ body:has(.modal-overlay) .floating-whatsapp-container {
   .about-hero-card,
   .purpose-card,
   .support-split-card,
+  .location-card {
+    padding: 30px 20px;
   .location-card,
   .about-operating-card {
     padding: 24px 18px;
