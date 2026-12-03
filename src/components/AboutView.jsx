@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { MapPin, Phone, Mail } from 'lucide-react';
+import { MapPin, Phone, Mail, Radio, Wrench, ArrowUpRight } from 'lucide-react';
 
 export default function AboutView({ onNavigateContact, onOpenDemo }) {
   useEffect(() => {
@@ -141,16 +141,40 @@ export default function AboutView({ onNavigateContact, onOpenDemo }) {
 
           <div className="support-points-grid">
             <div className="support-point-item">
+              <div className="support-card-top">
+                <div className="support-icon-box">
+                  <Radio size={22} />
+                </div>
+                <span className="support-status-pill">
+                  <span className="status-live-dot"></span>
+                  Auto-telemetry
+                </span>
+              </div>
               <h3 className="support-point-title">Faults report themselves</h3>
               <p className="support-point-text">
                 If a robot stops unexpectedly, reaches the wrong floor or finds its route blocked, it alerts us on its own. Nobody at the property has to spot it first.
               </p>
+              <div className="support-card-footer">
+                <span>Automated alert to Mumbai support desk</span>
+                <ArrowUpRight size={15} />
+              </div>
             </div>
+
             <div className="support-point-item">
+              <div className="support-card-top">
+                <div className="support-icon-box">
+                  <Wrench size={22} />
+                </div>
+                <span className="support-tag-pill">On-site dispatch</span>
+              </div>
               <h3 className="support-point-title">Engineers when needed</h3>
               <p className="support-point-text">
                 If something can&apos;t be fixed remotely, we send an engineer to your building.
               </p>
+              <div className="support-card-footer">
+                <span>Direct PDR Videotronics field technicians</span>
+                <ArrowUpRight size={15} />
+              </div>
             </div>
           </div>
         </div>

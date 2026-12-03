@@ -3566,22 +3566,82 @@ body:has(.modal-overlay) .floating-whatsapp-container {
 .support-points-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 36px;
-  max-width: 920px;
-  margin: 32px auto 0;
+  gap: 28px;
+  max-width: 1040px;
+  margin: 36px auto 0;
 }
 
 .support-point-item {
-  background: transparent;
-  padding: 0;
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--resco-orange);
+  border-radius: var(--r-md);
+  padding: 30px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--t), box-shadow var(--t), transform var(--t);
+}
+
+.support-point-item:hover {
+  border-color: #A09D96;
+  border-top-color: var(--resco-orange);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.support-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.support-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--r-sm);
+  background: var(--resco-orange-tint);
+  border: 1px solid rgba(217, 83, 26, 0.25);
+  color: var(--resco-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.support-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(22, 163, 74, 0.08);
+  border: 1px solid rgba(22, 163, 74, 0.25);
+  color: #15803D;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.support-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .support-point-title {
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .support-point-text {
@@ -3589,6 +3649,25 @@ body:has(.modal-overlay) .floating-whatsapp-container {
   font-size: 15px;
   color: var(--text-secondary);
   line-height: 1.65;
+  margin-bottom: 22px;
+  flex-grow: 1;
+}
+
+.support-card-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.support-card-footer svg {
+  color: var(--resco-orange);
 }
 
 /* Section 3: How we work */
@@ -3953,8 +4032,6 @@ body:has(.modal-overlay) .floating-whatsapp-container {
   .about-hero-card,
   .purpose-card,
   .support-split-card,
-  .location-card {
-    padding: 30px 20px;
   .location-card,
   .about-operating-card {
     padding: 24px 18px;
@@ -4077,8 +4154,8 @@ body:has(.modal-overlay) .floating-whatsapp-container {
 .choice-pills-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 8px;
+  gap: 10px 12px;
+  margin-top: 10px;
 }
 
 .choice-pill {
