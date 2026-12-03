@@ -5,7 +5,7 @@ export default function AboutView({ onNavigateContact, onOpenDemo }) {
   useEffect(() => {
     // Set page title and meta description per specification
     document.title = "About RESCO. Service Robotics by PDR Videotronics, Mumbai";
-    
+
     let metaDesc = document.querySelector('meta[name="description"]');
     if (!metaDesc) {
       metaDesc = document.createElement('meta');
@@ -13,7 +13,7 @@ export default function AboutView({ onNavigateContact, onOpenDemo }) {
       document.head.appendChild(metaDesc);
     }
     metaDesc.content = "RESCO is the service robotics brand of PDR Videotronics (India) Private Limited, Mumbai. Survey, installation, commissioning and support for indoor delivery robots.";
-    
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
@@ -42,16 +42,16 @@ export default function AboutView({ onNavigateContact, onOpenDemo }) {
                   Deployment, lift coordination, mapping, commissioning and long-term support for RESCO robots across India.
                 </p>
                 <div className="about-hero-actions">
-                  <button 
-                    type="button" 
-                    className="btn btn-primary btn-lg" 
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-lg"
                     onClick={onOpenDemo}
                     id="aboutHeroDemoBtn"
                   >
                     Book a demo
                   </button>
-                  <a 
-                    href="#where-we-are" 
+                  <a
+                    href="#where-we-are"
                     className="btn btn-secondary btn-lg"
                   >
                     Visit our Tech Center
@@ -63,9 +63,9 @@ export default function AboutView({ onNavigateContact, onOpenDemo }) {
             {/* Right Column: Visual Anchor */}
             <div className="about-hero-visual-col">
               <div className="about-hero-frame">
-                <img 
-                  src="/images/both-robots.jpg" 
-                  alt="RESCO M6 and RESCO M5 delivery robots engineered and supported by PDR Videotronics, Mumbai" 
+                <img
+                  src="/images/both-robots.jpg"
+                  alt="RESCO M6 and RESCO M5 delivery robots engineered and supported by PDR Videotronics, Mumbai"
                   className="about-hero-img"
                   width="1200"
                   height="675"
@@ -129,7 +129,35 @@ export default function AboutView({ onNavigateContact, onOpenDemo }) {
       </section>
 
       {/* ===================================================================
-          Section 3 — Where we are (Headquarters & Tech Center)
+          Section 3 — Support after handover
+          =================================================================== */}
+      <section className="about-support-section" id="support">
+        <div className="container">
+          <div className="section-header text-center">
+            <span className="section-label">Post-deployment</span>
+            <h2 className="section-title">Support after handover</h2>
+            <p className="section-subtitle" style={{ marginTop: 8 }}>Once the robot is running, we stay with it.</p>
+          </div>
+
+          <div className="support-points-grid">
+            <div className="support-point-item">
+              <h3 className="support-point-title">Faults report themselves</h3>
+              <p className="support-point-text">
+                If a robot stops unexpectedly, reaches the wrong floor or finds its route blocked, it alerts us on its own. Nobody at the property has to spot it first.
+              </p>
+            </div>
+            <div className="support-point-item">
+              <h3 className="support-point-title">Engineers when needed</h3>
+              <p className="support-point-text">
+                If something can&apos;t be fixed remotely, we send an engineer to your building.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================
+          Section 4 — Where we are (Headquarters & Tech Center)
           =================================================================== */}
       <section className="about-location-section" id="where-we-are">
         <div className="container">
@@ -165,18 +193,18 @@ export default function AboutView({ onNavigateContact, onOpenDemo }) {
             </div>
 
             <div className="location-actions">
-              <button 
-                type="button" 
-                className="btn btn-primary btn-lg" 
+              <button
+                type="button"
+                className="btn btn-primary btn-lg"
                 onClick={onOpenDemo}
                 id="aboutBookDemoBtn"
               >
                 Book a demo
               </button>
               {onNavigateContact && (
-                <button 
-                  type="button" 
-                  className="btn btn-secondary btn-lg" 
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-lg"
                   onClick={onNavigateContact}
                 >
                   Contact us
